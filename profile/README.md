@@ -1,5 +1,7 @@
 ## Underpass AI
 
+**Underpass by [Tirso García](https://github.com/tgarciai)**
+
 **Memory, coordination, and execution infrastructure for reliable AI agents.**
 
 Website: [underpassai.com](https://underpassai.com)
@@ -19,7 +21,7 @@ makes them safer, more useful, and easier to inspect in production.
 
 ### What We Build
 
-**Memory plane — [KMP by Underpass](https://github.com/underpass-ai/kmp)**
+**Memory plane — [KMP](https://github.com/underpass-ai/kmp)**
 gives Claude Code, Codex and Pi local-first memory. It stores decisions
 and evidence in SQLite, with explicit clocks and relations that preserve what
 changed, why it changed and what proves it. Agents recover scoped context, ask
@@ -177,7 +179,7 @@ The system also needs to answer:
 - why one answer replaced another;
 - which evidence supports the final result.
 
-KMP by Underpass is built around that model: memory as a temporal, inspectable,
+KMP is built around that model: memory as a temporal, inspectable,
 multidimensional graph, not just raw transcript replay or vector search over
 chunks.
 
@@ -185,20 +187,20 @@ chunks.
 
 | Plane | Repository | Language | What it provides |
 | --- | --- | --- | --- |
-| **Memory** | [`kmp`](https://github.com/underpass-ai/kmp) | Rust | KMP by Underpass: local-first agent memory and the ChronoLoom viewer |
+| **Memory** | [`kmp`](https://github.com/underpass-ai/kmp) | Rust | Local-first agent memory and the ChronoLoom viewer |
 | **Coordination** | [`made`](https://github.com/underpass-ai/made) | Rust | MADE: durable procedures for agents and people |
 | **Execution** | [`AXLR`](https://github.com/underpass-ai/AXLR) | Go | AXLR: the agent runtime for consoles, scripts and services |
 | **Bots** | [`axlr-bots`](https://github.com/underpass-ai/axlr-bots) | Go | AXLR Bots: persistent, governed bots on your own hosts |
 
 KMP's gRPC wire package keeps its historical name,
 `underpass.rehydration.kernel.v1beta1`. The public memory product name is
-**KMP by Underpass**.
+**KMP**.
 
 ### Architecture: What We Own
 
 | Component | Ownership | Examples |
 | --- | --- | --- |
-| **KMP by Underpass** | Underpass | Memory protocol, temporal traversal, graph inspection, evidence model, embedded distribution |
+| **KMP** | Underpass | Memory protocol, temporal traversal, graph inspection, evidence model, embedded distribution |
 | **MADE** | Underpass | Durable ceremonies, human guards, system composition, delivery and attention protocols, council deliberation |
 | **AXLR** | Underpass | Agent loop, tool execution and approvals, execution policy and budget, runtime contract, service API, MCP and plugin integration |
 | **AXLR Bots** | Underpass | Bot control plane, node agents and node protocol, enrollment and revocation, triggers, operator API |
