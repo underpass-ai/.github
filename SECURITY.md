@@ -24,7 +24,9 @@ Do not publish credentials or an exploit before coordinated triage.
 
 ## Supported versions
 
-The projects are pre-1.0. Fixes land on `main` and ship in the next release
+KMP 1.x is supported for one year from 1.0.0, as its
+[stability page](https://github.com/underpass-ai/kmp/blob/main/docs/stability.md)
+says. The other projects are pre-1.0. Fixes land on `main` and ship in the next release
 where a repository publishes releases; only the latest release is supported.
 Response is best-effort, and an advisory names the affected and fixed
 versions.

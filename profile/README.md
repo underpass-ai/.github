@@ -20,7 +20,7 @@ makes them safer, more useful, and easier to inspect in production.
 ### What We Build
 
 **Memory plane — [KMP by Underpass](https://github.com/underpass-ai/kmp)**
-gives Codex, Claude Code and Hermes Agent local-first memory. It stores decisions
+gives Claude Code, Codex and Pi local-first memory. It stores decisions
 and evidence in SQLite, with explicit clocks and relations that preserve what
 changed, why it changed and what proves it. Agents recover scoped context, ask
 for stored evidence, navigate history and audit the original sources. `UNKNOWN`
@@ -33,13 +33,14 @@ MCP tools.
 
 - **Local / embedded — the default.** The kernel runs inside the MCP process,
   with no database server, KMP account or hosted service required. Multiple local
-  hosts can share SQLite memory. Native plugins support Codex and Claude Code;
-  native setup supports Hermes. Reviewed portable bundles carry project memory
-  between machines.
-- **Shared service — optional and self-operated.** Typed gRPC APIs backed by
-  Neo4j, Valkey and NATS JetStream, with Helm/Kubernetes deployment, TLS/mTLS and
-  observability. Operators own the infrastructure, identity and authorization.
-  Backend-specific capabilities are documented rather than assumed identical.
+  hosts can share SQLite memory. Native plugins support Claude Code and Codex;
+  Pi is set up from the command line and needs a runtime package that is not
+  public yet. Reviewed portable bundles carry project memory between machines.
+- **Shared service — optional, self-operated and experimental.** Typed gRPC APIs
+  backed by Neo4j, Valkey and NATS JetStream, deployed on Kubernetes from a public
+  container image and Helm chart, with TLS/mTLS and observability. Operators own
+  the infrastructure, identity and authorization. It is outside the 1.x
+  compatibility promise.
 
 Default embedded retrieval needs no external model. Optional TypeSafe Jev
 features send selected text to an external service for judgments; an optional
@@ -232,27 +233,24 @@ KMP's gRPC wire package keeps its historical name,
 
 ### Currently Building
 
-**KMP** — on `main` and not yet released: a fresh store receives its guide on
-the first guide read, so installing is install, setup and one restart.
-`kmp-mcp demo` writes a worked example into the local store and opens
-ChronoLoom on it, and `examples/` holds real memories to load and ask about.
-See the [Unreleased changes](https://github.com/underpass-ai/kmp/blob/main/CHANGELOG.md#unreleased).
+**KMP** — the [changelog](https://github.com/underpass-ai/kmp/blob/main/CHANGELOG.md)
+lists what each release brings and what is on `main` and not yet released. Issues
+and pull requests are welcome; start at
+[Contributing](https://github.com/underpass-ai/kmp/blob/main/CONTRIBUTING.md).
 
-**MADE** — on `main` and not yet released: a person approves a human guard and
-issues grants from their own terminal instead of through the agent's session.
-Tool profiles cut what a host loads, and signed evidence bundles let
-someone without the store verify a ceremony's journal. See the
+**MADE** — on `main` and not yet released: a ceremony that was paused and resumed
+now ends when it completes, and every open dependency advisory is closed. See the
 [Unreleased changes](https://github.com/underpass-ai/made/blob/main/CHANGELOG.md#unreleased).
 
-**AXLR** — next in the runtime contract: the artifacts an execution delivers,
-such as a report, a diff or a file, listed in its result. The
+**AXLR** — the
 [master plan](https://github.com/underpass-ai/AXLR/blob/main/docs/plans/2026-10-23-master-plan.md)
-also names approvals that reach a person and expire, and an execution receipt
-with every action and what it cost.
+says where the runtime is going, and the
+[changelog](https://github.com/underpass-ai/AXLR/blob/main/CHANGELOG.md) what each
+release delivers.
 
-**AXLR Bots** — next: the node agent as a sidecar beside a service in a pod,
-the budget each execution was given stored with it, and a real database in
-place of one JSON file per aggregate. The architecture page says
+**AXLR Bots** — next: one sandbox per execution, the budget each execution was
+given stored with it, and a real database in place of one JSON file per aggregate.
+The architecture page says
 [what is next and what is left out](https://github.com/underpass-ai/axlr-bots/blob/main/docs/architecture/control-plane-node-axlr.md#what-is-next).
 
 ### Articles
@@ -267,26 +265,29 @@ place of one JSON file per aggregate. The architecture page says
 
 ### Status
 
-**KMP** [v0.25.0](https://github.com/underpass-ai/kmp/releases/tag/v0.25.0) is
-the latest release, and KMP is pre-1.0. Release automation builds `kmp-mcp`
-for Linux x86_64/arm64, macOS arm64/x86_64 and Windows x86_64. The optional
-remote API is versioned `v1beta1` and expects an operator.
+**KMP** [v1.2.0](https://github.com/underpass-ai/kmp/releases/tag/v1.2.0) is the
+latest release. The 1.x series promises local use and is supported for one year
+from 1.0.0; [Stability and support](https://github.com/underpass-ai/kmp/blob/main/docs/stability.md)
+says what is promised and what is experimental, the shared service and its
+`v1beta1` API among it. Each release ships `kmp-mcp` for Linux x86_64/arm64, macOS
+arm64/x86_64 and Windows x86_64.
 
-**MADE** [v0.10.0](https://github.com/underpass-ai/made/releases/tag/v0.10.0)
+**MADE** [v0.12.1](https://github.com/underpass-ai/made/releases/tag/v0.12.1)
 is the latest release, and MADE is pre-1.0. The release carries checksummed
 `made-mcp` binaries and plugin bundles. Upgrades from older releases can
 require client and store changes; follow the
 [migration guide](https://github.com/underpass-ai/made/blob/main/docs/migrations/README.md).
 
-**AXLR** [v0.14.0](https://github.com/underpass-ai/AXLR/releases/tag/v0.14.0)
-was released on 24 October 2026, and AXLR is pre-1.0. Each release ships
+**AXLR** [v0.21.0](https://github.com/underpass-ai/AXLR/releases/tag/v0.21.0)
+is the latest release, and AXLR is pre-1.0. Each release ships
 native archives for Linux, macOS and Windows on amd64 and arm64. The service
 configures KMP and MADE only and does not expose the console's plugin
 installation or work modes.
 
-**AXLR Bots** is public and pre-1.0, with no release yet: it builds from
-source and runs on Linux. What works today has been exercised live on one host
-with the real AXLR.
+**AXLR Bots** [v0.5.11](https://github.com/underpass-ai/axlr-bots/releases/tag/v0.5.11)
+is the latest release, and AXLR Bots is pre-1.0. It runs on Linux with systemd or
+on Kubernetes, and each release ships archives for amd64 and arm64, with a desktop
+control panel.
 
 KMP, MADE, AXLR and AXLR Bots are released under Apache-2.0. For any other
 public repository, its own LICENSE file, where present, states the terms.
